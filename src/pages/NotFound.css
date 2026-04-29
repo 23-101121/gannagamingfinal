@@ -1,0 +1,114 @@
+.error-container {
+    height: 100vh;
+    width: 100vw;
+    background-color: #020205;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.error-bg-model {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    z-index: 1;
+    opacity: 0.5;
+    filter: drop-shadow(0 0 50px rgba(0, 243, 255, 0.2));
+}
+
+.error-bg-model model-viewer {
+    width: 100%;
+    height: 100%;
+}
+
+.error-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.error-code {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(8rem, 15vw, 12rem);
+    font-weight: 900;
+    margin: 0;
+    line-height: 0.9;
+    background: linear-gradient(180deg, #00f3ff 30%, #0044ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.5));
+    letter-spacing: -5px;
+}
+
+.error-divider {
+    width: 60px;
+    height: 4px;
+    background: #00f3ff;
+    margin: 20px 0;
+    box-shadow: 0 0 15px #00f3ff;
+}
+
+.error-text {
+    font-family: 'Orbitron', sans-serif;
+    color: #888;
+    letter-spacing: 5px;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.home-neon-btn {
+    background: linear-gradient(90deg, #00f3ff 0%, #0077ff 100%);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    /* Skewed shape like Home UI */
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-inner {
+    background: transparent;
+    padding: 16px 45px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: background 0.3s;
+}
+
+.btn-text {
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+
+
+.home-neon-btn:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+}
+
+.home-neon-btn:active {
+    transform: scale(0.95);
+}
+
+.home-neon-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: 0.5s;
+}
+
+.home-neon-btn:hover::after {
+    left: 100%;
+}

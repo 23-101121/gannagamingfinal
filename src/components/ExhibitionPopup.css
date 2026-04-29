@@ -1,0 +1,125 @@
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.popup-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.popup-card {
+    background: linear-gradient(145deg, #0a0a15, #020205);
+    border: 1px solid #00f3ff;
+    padding: 40px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0, 243, 255, 0.2);
+    transform: translateY(20px);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.popup-overlay.active .popup-card {
+    transform: translateY(0);
+}
+
+.close-x {
+    position: absolute;
+    top: 15px; right: 20px;
+    background: none;
+    border: none;
+    color: #444;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-x:hover { color: #00f3ff; }
+
+.event-tag {
+    font-family: 'Orbitron';
+    font-size: 0.6rem;
+    color: #00f3ff;
+    letter-spacing: 3px;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+.popup-content h2 {
+    font-family: 'Orbitron';
+    font-size: 2.2rem;
+    margin: 20px 0 5px 0;
+    color: #fff;
+}
+
+.sub-title {
+    font-size: 0.7rem;
+    color: #888;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.date-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.date-item .label {
+    display: block;
+    font-size: 0.6rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.date-item .value {
+    font-family: 'Orbitron';
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.date-divider {
+    width: 1px;
+    height: 40px;
+    background: #1a1a25;
+    margin: 0 30px;
+}
+
+.location-text {
+    font-size: 0.7rem;
+    color: #00f3ff;
+    margin-bottom: 30px;
+}
+
+.popup-cta {
+    width: 100%;
+    background: #00f3ff;
+    border: none;
+    padding: 15px;
+    font-family: 'Orbitron';
+    font-weight: 900;
+    cursor: pointer;
+    clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+    transition: 0.3s;
+}
+
+.popup-cta:hover {
+    background: #fff;
+    box-shadow: 0 0 20px #00f3ff;
+}

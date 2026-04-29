@@ -1,0 +1,161 @@
+.venue-page {
+    background-color: #020205;
+    color: white;
+    padding: 80px 5%;
+    min-height: 100vh;
+}
+
+.venue-header { text-align: center; margin-bottom: 50px; }
+.venue-header h1 { font-family: 'Orbitron'; font-size: 3rem; color: #00f3ff; }
+
+.venue-container { max-width: 900px; margin: 0 auto; }
+
+.search-section {
+    background: #0a0a12;
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.search-section label { display: block; font-size: 0.8rem; margin-bottom: 10px; color: #888; }
+.search-section input {
+    width: 100%;
+    background: #050508;
+    border: 1px solid #1a1a25;
+    padding: 15px;
+    color: white;
+    border-radius: 4px;
+}
+
+.legend-section {
+    background: #0a0a12;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+.legend-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px; }
+.legend-item { display: flex; align-items: center; font-size: 0.9rem; color: #ccc; }
+.dot { width: 12px; height: 12px; border-radius: 2px; margin-right: 10px; }
+
+.map-area {
+    border: 1px solid #1a1a25;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.map-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 200px);
+    gap: 15px;
+    grid-template-areas: 
+        "hall1 hall2 hall3"
+        "hall4 hall4 hall5";
+    margin-top: 30px;
+}
+
+.hall_1 { grid-area: hall1; }
+.hall_2 { grid-area: hall2; }
+.hall_3 { grid-area: hall3; }
+.hall_4 { grid-area: hall4; }
+.hall_5 { grid-area: hall5; }
+
+.map-block {
+    border: 2px solid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.map-block:hover { transform: scale(1.02); }
+.map-block.dimmed { opacity: 0.1; filter: grayscale(1); }
+
+.pin { font-size: 1.5rem; margin-bottom: 10px; }
+.map-block p { font-family: 'Orbitron'; font-size: 0.7rem; font-weight: bold; }
+
+.entrance-tag { margin-top: 20px; color: #444; font-size: 0.8rem; }
+@keyframes glitch-entry {
+    0% { opacity: 0; transform: scale(0.9); filter: hue-rotate(90deg); }
+    80% { opacity: 0.8; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); filter: hue-rotate(0deg); }
+}
+
+@keyframes pulse-border {
+    0% { border-color: rgba(0, 243, 255, 0.4); box-shadow: 0 0 5px rgba(0, 243, 255, 0.2); }
+    50% { border-color: rgba(0, 243, 255, 1); box-shadow: 0 0 15px rgba(0, 243, 255, 0.5); }
+    100% { border-color: rgba(0, 243, 255, 0.4); box-shadow: 0 0 5px rgba(0, 243, 255, 0.2); }
+}
+
+.map-block {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.02);
+    animation: glitch-entry 0.6s ease-out backwards;
+}
+
+.hall_1 { animation-delay: 0.1s; }
+.hall_2 { animation-delay: 0.2s; }
+.hall_3 { animation-delay: 0.3s; }
+.hall_4 { animation-delay: 0.4s; }
+.hall_5 { animation-delay: 0.5s; }
+
+.map-block:hover {
+    transform: scale(1.03) translateY(-5px);
+    background: rgba(0, 243, 255, 0.08);
+    z-index: 10;
+}
+
+.map-block:not(.dimmed) {
+    animation: pulse-border 3s infinite ease-in-out;
+}
+
+.map-block::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 243, 255, 0.1),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.map-block:hover::after {
+    animation: scan-vertical 1.5s linear infinite;
+}
+
+@keyframes scan-vertical {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}
+
+.search-section input:focus {
+    outline: none;
+    border-color: #00f3ff;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+    background: #0a0a15;
+}
+
+.dot {
+    position: relative;
+}
+.dot::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 1px solid inherit;
+    border-radius: 2px;
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.8); opacity: 0; }
+}

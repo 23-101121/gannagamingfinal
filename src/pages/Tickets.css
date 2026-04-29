@@ -1,0 +1,132 @@
+.tickets-page {
+    background-color: #05050a;
+    color: white;
+    min-height: 100vh;
+    padding: 60px 20px;
+    font-family: 'Inter', sans-serif;
+    margin-top: 50px;
+}
+
+.tickets-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.official-tag {
+    color: #00f3ff;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    padding: 4px 12px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: rgba(0, 243, 255, 0.05);
+}
+
+.main-title {
+    font-family: 'Orbitron';
+    font-size: 2.8rem;
+    margin: 25px 0 10px;
+    letter-spacing: 1px;
+}
+
+.date-text { color: #888; margin-bottom: 15px; }
+.hero-desc { color: #aaa; line-height: 1.6; font-size: 0.95rem; margin-bottom: 40px; }
+
+.features-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.feature-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #111;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.feature-text p { font-weight: bold; font-size: 0.9rem; }
+.feature-text span { color: #555; font-size: 0.75rem; }
+
+.registration-form {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 40px;
+    border: 1px solid #111;
+}
+
+.form-title { font-family: 'Orbitron'; font-size: 1.5rem; margin-bottom: 30px; }
+.input-label { font-size: 0.7rem; color: #666; letter-spacing: 1px; margin-bottom: 15px; display: block; }
+
+.ticket-options { margin-bottom: 40px; }
+
+.option {
+    background: transparent;
+    border: 1px solid #222;
+    padding: 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option.active {
+    border-color: #00f3ff;
+    background: rgba(0, 243, 255, 0.03);
+}
+
+.option h4 { font-family: 'Orbitron'; font-size: 1rem; }
+.option p { font-size: 0.75rem; color: #555; margin-top: 4px; }
+.price-tag { font-family: 'Orbitron'; color: #00f3ff; font-size: 1.3rem; }
+
+.popular-badge {
+    background: #00f3ff;
+    color: black;
+    font-size: 0.55rem;
+    padding: 2px 6px;
+    margin-left: 10px;
+    font-family: sans-serif;
+    vertical-align: middle;
+}
+
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { margin-bottom: 25px; }
+.field label { display: block; font-size: 0.7rem; color: #666; margin-bottom: 8px; }
+
+input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #222;
+    padding: 14px;
+    color: white;
+    outline: none;
+}
+
+input:focus { border-color: #00f3ff; }
+
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px 0 20px;
+}
+
+.total-price { font-family: 'Orbitron'; font-size: 1.8rem; color: #00f3ff; }
+
+.payment-submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(90deg, #005f66, #00f3ff);
+    border: none;
+    color: white;
+    font-family: 'Orbitron';
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.terms-text { text-align: center; font-size: 0.6rem; color: #444; margin-top: 15px; }
